@@ -83,4 +83,4 @@ Voice-controlled assistant that opens applications, retrieves time/date info, an
 
 ---
 
-🌐 **Portfolio:** [View my portfolio](https://github.com/AT4455) &nbsp;|&nbsp; 📍 Kanchipuram, Chennai, Tamil Nadu &nbsp;|&nbsp; 📞 +91 7095901412
+🌐 **Portfolio:** [View my portfolio](https://stirring-hotteok-633804.netlify.app/) &nbsp;|&nbsp; 📍 Kanchipuram, Chennai, Tamil Nadu &nbsp;|&nbsp; 📞 +91 7095901412
