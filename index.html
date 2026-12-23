@@ -61,7 +61,7 @@
                 <p><strong>Bachelor of Engineering in Computer Science with AI & ML</strong><br>
                 Chennai, Tamil Nadu | Expected May 2027<br>
                 Cumulative GPA: 8.0/10<br>
-                Relevant Coursework: Artificial Intelligence & ML, DSA, DAA, Software Engineering,Data Analyst</p>
+                Relevant Coursework: Artificial Intelligence & ML, DSA, Software Engineering,Data Analyst</p>
             </div>
         </div>
     </section>
@@ -93,25 +93,38 @@
         <div class="container">
             <h2><i class="fas fa-project-diagram"></i> Projects</h2>
             <div class="projects-grid">
-                <div class="project-card featured-project">
+                <div class="project-card featured-project" data-fx="particles" data-hint="Move your cursor through the data cloud and watch it scatter. Click to let HI-DBSF remove the red outliers.">
                     <span class="project-badge">Research Paper</span>
                     <h3>AutoDC: End-to-End Data-Centric Framework</h3>
-                    <p class="tech-stack">Python · Isolation Forest · DBSCAN · PCA · SMOTE</p>
-                    <p>Developed HI-DBSF (Hybrid Isolation-DBSCAN Forest), a novel algorithm fusing global and local anomaly detection for automated dataset cleaning. Built a four-stage pipeline (Ingest, Assess, Clean, Drift Monitor) achieving a 29-point quality score improvement, 32% dataset size reduction, and 30% training time reduction.</p>
-                    <ul>
-                        <li>Evaluated on 26 benchmarks across tabular and image datasets</li>
-                        <li>Achieved F1-score of 0.89 and 91% precision on CIFAR-10 noisy subset</li>
-                    </ul>
+                    <p class="tech-stack">Python · scikit-learn · Isolation Forest · DBSCAN · ResNet-18</p>
+                    <p>Co-authored research paper. Designed HI-DBSF (Hybrid Isolation-DBSCAN Forest) inside a local, auditable four-stage pipeline (Ingest, Assess, Clean, Drift Monitor) that detects duplicate, noisy and mislabelled records. Label-noise filter reached F1 0.84 on held-out CIFAR-10, raising label accuracy from 84.6% to 98.1%.</p>
+                    <span class="play-hint"><i class="fas fa-play"></i>Click to play animation</span>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-fx="explode" data-hint="Scroll or drag to pull the Job Search Copilot pipeline apart, layer by layer.">
+                    <span class="project-badge">New</span>
+                    <h3>Job Search Copilot</h3>
+                    <p class="tech-stack">Python · FastAPI · SQLAlchemy · PostgreSQL · GitHub Actions</p>
+                    <p>Pipeline that collects fresher jobs from 6 sources every 4 hours, filters for India/Remote, scores each posting against a YAML skill profile and sends Telegram alerts only for 60%+ matches. Filters evaluated at 96.7% precision, 93.3% recall, 95.0% F1.</p>
+                    <span class="play-hint"><i class="fas fa-play"></i>Click to play animation</span>
+                </div>
+                <div class="project-card" data-fx="blueprint" data-hint="Move your cursor over the blueprint to reveal the finished AntiBoard dashboard.">
+                    <span class="project-badge">In Progress</span>
+                    <h3>AntiBoard: AI-Powered Outbound Job Search</h3>
+                    <p class="tech-stack">Next.js · TypeScript · Tailwind CSS · Prisma · PostgreSQL</p>
+                    <p>MVP web app that turns job hunting into targeted outreach: onboarding from your resume, a Today&#39;s Picks dashboard and a checklist-driven cold email editor.</p>
+                    <span class="play-hint"><i class="fas fa-play"></i>Click to play animation</span>
+                </div>
+                <div class="project-card" data-fx="road" data-hint="Move your cursor to steer. The road leads straight to the kitchen, just in time.">
                     <h3>Rapid Dine on Midway System</h3>
-                    <p class="tech-stack">HTML · CSS · JavaScript · MySQL</p>
-                    <p>Developed a web-based food pre-ordering system enabling vendor selection, advance ordering, and real-time order status tracking. Designed a normalized database schema and implemented SQL triggers to automate order processing workflows.</p>
+                    <p class="tech-stack">HTML · CSS · JavaScript · Node.js · MySQL · WebSockets</p>
+                    <p>Real-time food ordering platform for travelers, matching requests with nearby restaurants through a bounty-based broadcast model, with GPS tracking, dynamic ETAs, route-corridor geofencing and just-in-time kitchen dispatch.</p>
+                    <span class="play-hint"><i class="fas fa-play"></i>Click to play animation</span>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-fx="gravity" data-hint="Jarvis commands fall with real gravity. Grab one and throw it around.">
                     <h3>AI-Based Personal Assistant (Jarvis)</h3>
                     <p class="tech-stack">Python · NLP · Speech Recognition</p>
-                    <p>Built a voice-controlled assistant using Python to open applications, retrieve time/date information, and perform web searches via speech recognition and text-to-speech.</p>
+                    <p>Voice-controlled assistant that interprets spoken commands with NLP and speech recognition, launches applications, reports time and date, runs web searches and replies with text-to-speech.</p>
+                    <span class="play-hint"><i class="fas fa-play"></i>Click to play animation</span>
                 </div>
             </div>
         </div>
@@ -239,21 +252,14 @@
         document.querySelectorAll('.section, .project-card, .card, .skill-tag, .progress-item').forEach(el => {
             observer.observe(el);
         });
-
-        // Animate progress bars on scroll
-        const progressBars = document.querySelectorAll('.progress-bar');
-        const animateProgress = () => {
-            progressBars.forEach(bar => {
-                const width = bar.getAttribute('data-width');
-                bar.style.width = width + '%';
-            });
-        };
-        observer.observe(document.querySelector('.progress-bars')); // Trigger on section
-        window.addEventListener('scroll', () => {
-            if (document.querySelector('.skills').classList.contains('animate-in')) {
-                animateProgress();
-            }
-        });
     </script>
+    <div id="fx-modal" class="fx-modal" hidden>
+        <div class="fx-box">
+            <button class="fx-close" aria-label="Close">&times;</button>
+            <div class="fx-stage"></div>
+            <div class="fx-info"><h3></h3><p></p></div>
+        </div>
+    </div>
+    <script src="javastript.js"></script>
 </body>
 </html>
